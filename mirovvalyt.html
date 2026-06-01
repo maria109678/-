@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мировые валюты | Информационный сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            color: #1a2c3e;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Шапка и навигация */
+        header {
+            background: #0a2b33;
+            backdrop-filter: blur(4px);
+            color: white;
+            padding: 0.8rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            padding: 0 1rem;
+        }
+
+        nav a {
+            color: #eef2f5;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+        }
+
+        nav a:hover {
+            background: #e67e22;
+            color: #0a2b33;
+            transform: translateY(-2px);
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Карточки разделов */
+        .section-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .section-card:hover {
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Заголовки */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(120deg, #0a2b33, #e67e22);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #2c5a6e;
+            max-width: 700px;
+            margin: 0 auto;
+            border-bottom: 2px solid #e67e22;
+            display: inline-block;
+            padding-bottom: 0.4rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0f3b44;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #e67e22;
+            padding-left: 1rem;
+        }
+
+        .subsection-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1f6e7a;
+            margin: 1.5rem 0 0.8rem 0;
+            padding-bottom: 0.3rem;
+            border-bottom: 2px dashed #ffd5b5;
+            display: inline-block;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin: 1.2rem 0;
+        }
+
+        .currency-card {
+            flex: 1;
+            min-width: 220px;
+            background: #fefaf5;
+            border-radius: 24px;
+            padding: 1.3rem;
+            border: 1px solid #ffe0c4;
+            transition: all 0.2s;
+        }
+
+        .currency-card:hover {
+            border-color: #e67e22;
+            background: #fff7ef;
+            transform: translateY(-4px);
+        }
+
+        .currency-name {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0f3b44;
+            margin-bottom: 0.5rem;
+        }
+
+        .rate-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .rate-table th, .rate-table td {
+            padding: 12px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .rate-table th {
+            background-color: #1a5f6b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .rate-table tr:hover {
+            background-color: #fff3e6;
+        }
+
+        .example-box {
+            background: #eef4f7;
+            padding: 1.2rem;
+            border-radius: 24px;
+            margin: 1.2rem 0;
+            border-left: 5px solid #e67e22;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow-x: auto;
+            display: block;
+            margin: 1rem 0;
+        }
+
+        .compare-table th, .compare-table td {
+            border: 1px solid #cddfe7;
+            padding: 10px;
+            text-align: center;
+            background: white;
+        }
+
+        .compare-table th {
+            background: #1a5f6b;
+            color: white;
+        }
+
+        footer {
+            background: #0a2b33;
+            color: #cbdbe2;
+            text-align: center;
+            padding: 1.8rem;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            z-index: 99;
+        }
+
+        .to-top:hover {
+            background: #cc6d1a;
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem;
+            }
+            .section-card {
+                padding: 1.3rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .subsection-title {
+                font-size: 1.3rem;
+            }
+            nav a {
+                padding: 0.3rem 0.7rem;
+                font-size: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#basics">Основы денег</a>
+        <a href="#functions">Понятие и функции</a>
+        <a href="#types">Виды валют</a>
+        <a href="#major">Основные мировые валюты</a>
+        <a href="#usage">Использование валют</a>
+        <a href="#electronic">Электронные деньги</a>
+        <a href="#crypto">Криптовалюты</a>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Герой -->
+    <div class="hero">
+        <h1>💱 Мировые валюты</h1>
+        <p>основы, виды, применение и современные формы денег</p>
+    </div>
+
+    <!-- РАЗДЕЛ 1: Основы денег и валют (без цифр) -->
+    <div class="section-card" id="basics">
+        <div class="section-title">Основы денег и валют</div>
+        
+        <div id="functions">
+            <div class="subsection-title">Понятие и функции денег</div>
+            <p><strong>Деньги</strong> – это особый товар, который служит всеобщим эквивалентом стоимости других товаров и услуг. Они возникли как результат развития обмена, когда прямой бартер стал неудобен.</p>
+            <p>Классическая экономическая теория выделяет <strong>пять основных функций денег</strong>:</p>
+            <ul style="margin: 0.8rem 0 0 1.5rem;">
+                <li><strong>Мера стоимости</strong> – деньги выражают ценность товаров (цены).</li>
+                <li><strong>Средство обращения</strong> – деньги используются при покупке и продаже товаров.</li>
+                <li><strong>Средство накопления (сбережения)</strong> – деньги сохраняют покупательную способность во времени.</li>
+                <li><strong>Средство платежа</strong> – для уплаты долгов, налогов, кредитов (появляется при несовпадении покупки и оплаты).</li>
+                <li><strong>Мировые деньги</strong> – обслуживание международных экономических отношений (сейчас эту роль выполняют резервные валюты).</li>
+            </ul>
+            <p style="margin-top: 0.8rem;">Без денег современное общество не могло бы существовать: они позволяют измерять, сохранять и передавать экономическую ценность.</p>
+        </div>
+
+        <div id="types">
+            <div class="subsection-title">Виды валют</div>
+            <p><strong>Валюта</strong> – это денежная единица страны или группы стран. Виды валют классифицируются по разным признакам:</p>
+            <ul style="margin: 0.8rem 0 0.5rem 1.5rem;">
+                <li><strong>По эмитенту:</strong> национальные (рубль, тенге), региональные (евро), наднациональные (СДР).</li>
+                <li><strong>По режиму обращения:</strong> конвертируемые (свободно обмениваются на другие валюты), частично конвертируемые, неконвертируемые (закрытые).</li>
+                <li><strong>По роли в мировой экономике:</strong> резервные (USD, EUR, JPY, GBP, CNY), мировые (используются в международных расчётах), прочие.</li>
+                <li><strong>По форме:</strong> наличные (банкноты, монеты) и безналичные (записи на счетах).</li>
+            </ul>
+            <p>Наиболее влиятельными являются <strong>резервные валюты</strong> – их центральные банки других стран хранят в своих запасах. Доллар США составляет около 59% мировых валютных резервов.</p>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 2: Мировые валюты и их применение -->
+    <div class="section-card" id="major">
+        <div class="section-title">Мировые валюты и их применение</div>
+        
+        <div>
+            <div class="subsection-title">Основные мировые валюты (Доллар США, Евро, Японская иена)</div>
+            <div class="card-grid">
+                <div class="currency-card">
+                    <div class="currency-name">🇺🇸 Доллар США (USD)</div>
+                    <p><strong>Эмитент:</strong> Федеральная резервная система (ФРС).<br>
+                    <strong>Год введения:</strong> 1792.<br>
+                    <strong>Роль:</strong> главная резервная валюта мира, используется в большинстве международных контрактов (нефть, газ, золото). На его долю приходится около 88% всех валютных операций.</p>
+                </div>
+                <div class="currency-card">
+                    <div class="currency-name">🇪🇺 Евро (EUR)</div>
+                    <p><strong>Эмитент:</strong> Европейский центральный банк (ЕЦБ).<br>
+                    <strong>Введён:</strong> 1999 (безналичный), 2002 (наличные).<br>
+                    <strong>Роль:</strong> вторая по значимости резервная валюта, официальная валюта 20 стран еврозоны. Широко используется в международной торговле и финансовых операциях.</p>
+                </div>
+                <div class="currency-card">
+                    <div class="currency-name">🇯🇵 Японская иена (JPY)</div>
+                    <p><strong>Эмитент:</strong> Банк Японии.<br>
+                    <strong>Год появления:</strong> 1871.<br>
+                    <strong>Роль:</strong> третья по объёму торгов на валютном рынке (Forex). Считается «валютой-убежищем» благодаря экономической стабильности Японии и низкой инфляции.</p>
+                </div>
+            </div>
+            <p style="margin-top: 0.5rem;">Вместе эти три валюты составляют основу международной валютной системы (более 80% всех резервов и ежедневных расчётов).</p>
+        </div>
+
+        <div id="usage">
+            <div class="subsection-title">Использование валют в современном мире</div>
+            <p>Валюты применяются повсеместно – от покупки продуктов до многомиллиардных межгосударственных контрактов. Основные сферы использования:</p>
+            <ul>
+                <li><strong>Международная торговля</strong> – цены на сырьё (нефть, газ, металлы) устанавливаются в долларах США. Евро доминирует в торговле внутри Евросоюза. Иена активно используется в Азиатско-Тихоокеанском регионе.</li>
+                <li><strong>Валютный рынок (Forex)</strong> – ежедневный объём операций превышает 6 трлн долларов. Самые популярные пары: EUR/USD, USD/JPY, GBP/USD.</li>
+                <li><strong>Туризм и повседневная жизнь</strong> – обмен валют при поездках, конвертация в банках и платёжных системах.</li>
+                <li><strong>Курсы валют влияют на экономику страны</strong>: рост курса иностранной валюты делает импорт дороже (инфляция), а снижение – помогает экспортёрам.</li>
+            </ul>
+
+            <div class="subsection-title" style="margin-top: 1rem;">📊 Курсы перевода в российских рублях (пример)</div>
+            <p>Ниже приведены демонстрационные курсы основных мировых валют к рублю для понимания расчётов.</p>
+            <table class="rate-table">
+                <thead><tr><th>Валюта</th><th>Код</th><th>Курс (1 единица → RUB)</th><th>Сколько рублей нужно для 100 единиц</th></tr></thead>
+                <tbody>
+                    <tr><td>Доллар США</td><td>USD</td><td>90,00 ₽</td><td>9 000 ₽</td></tr>
+                    <tr><td>Евро</td><td>EUR</td><td>98,00 ₽</td><td>9 800 ₽</td></tr>
+                    <tr><td>Японская иена</td><td>JPY</td><td>0,62 ₽ (за 1 иену)</td><td>6 200 ₽ (за 10 000 ¥)</td></tr>
+                </tbody>
+            </table>
+            <div class="example-box">
+                <strong>💡 Практический пример:</strong> Российский турист собирается в Японию. Ему нужно 50 000 иен на расходы. При курсе 0,62 рубля за иену потребуется <strong>31 000 рублей</strong>. Если курс вырастет до 0,70 – поездка станет дороже на 4 000 рублей.
+            </div>
+            <p>Курсы меняются ежедневно под влиянием инфляции, решений центробанков, геополитики и спроса на валюту.</p>
+        </div>
+    </div>
+
+    <!-- РАЗДЕЛ 3: Современные формы денег -->
+    <div class="section-card" id="electronic">
+        <div class="section-title">Современные формы денег</div>
+        
+        <div>
+            <div class="subsection-title">Электронные деньги</div>
+            <p><strong>Электронные деньги</strong> – это денежные обязательства эмитента в цифровом виде, которые хранятся на электронных носителях (карты, интернет-кошельки, мобильные приложения). Они не являются наличными, но выполняют функции денег.</p>
+            <p><strong>Примеры электронных денег:</strong> банковские карты (Visa, Mastercard), системы PayPal, WebMoney, ЮMoney, баланс в мобильном приложении банка.</p>
+            <p><strong>Преимущества:</strong> быстрота переводов, удобство оплаты онлайн, безопасность (по сравнению с крупными суммами наличных), возможность автоматизации платежей.</p>
+            <p><strong>Недостатки:</strong> зависимость от интернета и электроэнергии, риск взлома и мошенничества, комиссии за переводы.</p>
+            <p>В развитых странах доля безналичных (электронных) платежей превышает 70–80%.</p>
+        </div>
+
+        <div id="crypto">
+            <div class="subsection-title">Криптовалюты (Биткойн)</div>
+            <p><strong>Криптовалюта</strong> – это децентрализованная цифровая валюта, эмиссия и учёт которой строятся на криптографических методах (блокчейн). Самая известная криптовалюта – <strong>Биткойн (BTC)</strong>, созданный в 2009 году анонимным разработчиком (или группой) под псевдонимом Сатоши Накамото.</p>
+            <p><strong>Особенности Биткойна:</strong></p>
+            <ul>
+                <li>Отсутствие единого эмитента (не зависит от государств и банков).</li>
+                <li>Общее количество монет ограничено 21 миллионом (дефляционная модель).</li>
+                <li>Транзакции проходят в блокчейне – публичном распределённом реестре.</li>
+                <li>Высокая волатильность (курс может меняться на десятки процентов за день).</li>
+            </ul>
+            <p><strong>Плюсы:</strong> анонимность (псевдонимность), быстрые международные переводы без посредников, защита от подделки.</p>
+            <p><strong>Минусы:</strong> сложность использования для обычного человека, высокое энергопотребление при майнинге, риски регулирования со стороны государств, потеря доступа при утере ключей.</p>
+
+            <div class="subsection-title">Сравнение видов денег</div>
+            <table class="compare-table">
+                <thead><tr><th>Критерий</th><th>Традиционные (фиат)</th><th>Электронные деньги</th><th>Криптовалюта (Биткойн)</th></tr></thead>
+                <tbody>
+                    <tr><td>Эмитент</td><td>Центральный банк</td><td>Банки / платёжные системы</td><td>Отсутствует (децентрализация)</td></tr>
+                    <tr><td>Форма</td><td>Наличные + безналичные</td><td>Цифровые записи (кошельки)</td><td>Цифровой код (токен)</td></tr>
+                    <tr><td>Анонимность</td><td>Низкая (контроль)</td><td>Средняя</td><td>Высокая (псевдонимная)</td></tr>
+                    <tr><td>Скорость международного перевода</td><td>Дни (SWIFT)</td><td>Минуты – часы</td><td>10–60 минут</td></tr>
+                    <tr><td>Защита от подделки</td><td>Водяные знаки, полимеры</td><td>Шифрование, логины</td><td>Криптография (блокчейн)</td></tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 0.8rem;">Вывод: традиционные деньги остаются главным платёжным средством, электронные деньги удобны для повседневной жизни, а криптовалюты пока являются средством инвестиций и экспериментов в сфере финансов.</p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>📚 Информационный сайт «Мировые валюты» — основы, виды, применение, современные формы денег</p>
+    <p>Материалы подготовлены в соответствии с учебным планом. Данные о курсах являются демонстрационными.</p>
+</footer>
+
+<button class="to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Наверх</button>
+
+</body>
+</html>
